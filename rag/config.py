@@ -51,6 +51,20 @@ class Config:
     # Chunks returned to the caller.
     top_k: int = 5
 
+    # --- Evaluation ---------------------------------------------------------
+    eval_dir: Path = field(default=ROOT / "data" / "eval")
+    outputs_dir: Path = field(default=ROOT / "outputs")
+    # Recall is reported at these cut-offs; MRR is computed over the top max(eval_ks).
+    eval_ks: list[int] = field(default_factory=lambda: [1, 3, 5, 10])
+    # (chunk words, overlap words) pairs tried by `sweep-chunks`, ~20% overlap
+    # each, plus one no-overlap control at the default size.
+    sweep_settings: list[tuple[int, int]] = field(
+        default_factory=lambda: [(100, 20), (180, 40), (300, 60), (180, 0)])
+
+    @property
+    def evalset_path(self) -> Path:
+        return self.eval_dir / "questions.jsonl"
+
     @property
     def titles_path(self) -> Path:
         return self.corpus_dir / "titles.txt"

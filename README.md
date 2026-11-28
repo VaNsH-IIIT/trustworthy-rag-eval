@@ -3,7 +3,7 @@
 Question answering over a fixed document corpus that cites its sources and
 abstains when the corpus does not support an answer.
 
-> Status: Milestone 1 — corpus, chunking and hybrid retrieval (BM25 + dense + RRF).
+> Status: Milestone 2 — hybrid retrieval plus a labelled evaluation set and retrieval metrics.
 
 ## Corpus
 
@@ -36,6 +36,23 @@ python -m rag fetch --refresh                      # re-download and re-pin the 
 The first `search` embeds all chunks (about 1-2 minutes on CPU) and caches the
 matrix in `data/index/`; later runs reuse it.
 
+## Evaluate retrieval
+
+```bash
+python -m rag check-evalset    # validate every gold quote against the corpus, list questions
+python -m rag eval-retrieval   # Recall@{1,3,5,10} and MRR for bm25 / dense / hybrid
+python -m rag sweep-chunks     # hybrid Recall@k / MRR for several chunk sizes (~3 min)
+```
+
+Results are printed and written to `outputs/` (`retrieval_ablation.md`,
+`retrieval_per_question.csv`, `chunk_sweep.md`).
+
+The evaluation set (`data/eval/questions.jsonl`) has 57 hand-written questions:
+38 single-document, 8 that need two documents, and 11 that the corpus cannot
+answer. Gold evidence is an exact quote from the pinned article, located as a
+character span; a retrieved chunk counts as relevant if it contains at least
+half of that span. Labels therefore stay valid for any chunk size.
+
 ## Test
 
 ```bash
@@ -47,7 +64,8 @@ Unit tests run offline and do not download the embedding model.
 ## Configuration
 
 Every tunable value (chunk size/overlap, BM25 `k1`/`b`, embedding model, RRF
-`k`, candidate depth, `top_k`) lives in `rag/config.py`. Common ones can be
+`k`, candidate depth, `top_k`, evaluation cut-offs, sweep settings) lives in
+`rag/config.py`. Common ones can be
 overridden per run: `--chunk-words`, `--overlap`, `--k`, `--device`.
 
 ## Layout
@@ -61,10 +79,13 @@ rag/
   dense.py      embedding retriever (cosine via normalised dot product) + cache
   fusion.py     reciprocal rank fusion
   retrieve.py   hybrid retriever (modes: hybrid / bm25 / dense)
+  evalset.py    load + validate eval questions, quote -> span, chunk relevance rule
+  metrics.py    Recall@k, reciprocal rank
+  eval_retrieval.py  mode ablation and chunk-size sweep
   __main__.py   CLI
 tests/          unit tests
 data/corpus/    titles.txt + pinned articles.jsonl
-data/eval/      evaluation set (later milestone)
+data/eval/      questions.jsonl (hand-labelled evaluation set)
 data/index/     embedding cache (git-ignored)
 outputs/        run traces and metric tables (git-ignored)
 report/         report and walkthrough

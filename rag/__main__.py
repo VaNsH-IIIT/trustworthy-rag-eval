@@ -4,6 +4,9 @@ Commands
   fetch    download the articles in titles.txt and pin them to articles.jsonl
   stats    corpus / chunk statistics, incl. a check against the model's token limit
   search   run one query through bm25, dense or hybrid retrieval
+  check-evalset   validate gold quotes in data/eval/questions.jsonl and list questions
+  eval-retrieval  Recall@k and MRR for bm25 / dense / hybrid (writes outputs/)
+  sweep-chunks    hybrid Recall@k and MRR for several chunk sizes (writes outputs/)
 
 Flags such as --chunk-words override the defaults in rag/config.py for one run,
 e.g. `python -m rag search "what is RTK?" --mode bm25 --k 3`.
@@ -63,6 +66,34 @@ def cmd_search(cfg: Config, args: argparse.Namespace) -> None:
         print(f"   {preview}...\n")
 
 
+def cmd_check_evalset(cfg: Config, args: argparse.Namespace) -> None:
+    """Validate every gold quote against the pinned corpus and list the questions."""
+    from collections import Counter
+
+    from rag.corpus import load_corpus
+    from rag.evalset import load_evalset
+
+    questions = load_evalset(cfg.evalset_path, load_corpus(cfg.articles_path))
+    counts = Counter(q.qtype for q in questions)
+    print(f"{len(questions)} questions: " + ", ".join(f"{n} {t}" for t, n in counts.items()))
+    for q in questions:
+        where = "; ".join(f"{g.doc_id}[sec {g.section_idx}]" for g in q.gold) or "-"
+        print(f"  {q.qid:<4} {q.qtype:<12} {q.question}\n       gold: {where}")
+
+
+def cmd_eval_retrieval(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.eval_retrieval import run_ablation
+
+    print(run_ablation(cfg, cfg.outputs_dir))
+    print(f"\nPer-question ranks: {cfg.outputs_dir / 'retrieval_per_question.csv'}")
+
+
+def cmd_sweep_chunks(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.eval_retrieval import run_chunk_sweep
+
+    print(run_chunk_sweep(cfg, cfg.outputs_dir))
+
+
 def main() -> None:
     # Overrides for the knobs in rag/config.py, accepted by every command.
     shared = argparse.ArgumentParser(add_help=False)
@@ -86,6 +117,15 @@ def main() -> None:
     p.add_argument("query")
     p.add_argument("--mode", choices=["hybrid", "bm25", "dense"], default="hybrid")
     p.set_defaults(func=cmd_search)
+
+    p = sub.add_parser("check-evalset", parents=[shared], help="validate and list eval questions")
+    p.set_defaults(func=cmd_check_evalset)
+
+    p = sub.add_parser("eval-retrieval", parents=[shared], help="Recall@k / MRR for bm25, dense, hybrid")
+    p.set_defaults(func=cmd_eval_retrieval)
+
+    p = sub.add_parser("sweep-chunks", parents=[shared], help="hybrid Recall@k / MRR per chunk size")
+    p.set_defaults(func=cmd_sweep_chunks)
 
     args = parser.parse_args()
     cfg = Config()

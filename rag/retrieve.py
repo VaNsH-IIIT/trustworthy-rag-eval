@@ -12,7 +12,7 @@ from rag.bm25 import BM25
 from rag.chunking import Chunk, chunk_corpus
 from rag.config import Config
 from rag.corpus import load_corpus
-from rag.dense import DenseRetriever, load_encoder
+from rag.dense import DenseRetriever, Encoder, load_encoder
 from rag.fusion import reciprocal_rank_fusion
 
 MODES = ("hybrid", "bm25", "dense")
@@ -62,14 +62,19 @@ class HybridRetriever:
                 for i, score in ranked[:k]]
 
 
-def build_retriever(cfg: Config) -> HybridRetriever:
-    """Corpus snapshot -> chunks -> both indexes. Embeddings are cached on disk."""
+def build_retriever(cfg: Config, encoder: Encoder | None = None) -> HybridRetriever:
+    """Corpus snapshot -> chunks -> both indexes. Embeddings are cached on disk.
+
+    Pass an already-loaded `encoder` to avoid reloading the model when building
+    several indexes in one run (e.g. the chunk-size sweep).
+    """
     docs = load_corpus(cfg.articles_path)
     chunks = chunk_corpus(docs, cfg.chunk_words, cfg.chunk_overlap_words)
     texts = [c.indexed_text for c in chunks]
 
     bm25 = BM25(texts, k1=cfg.bm25_k1, b=cfg.bm25_b)
-    encoder = load_encoder(cfg.embed_model, cfg.embed_device, cfg.embed_batch_size)
+    if encoder is None:
+        encoder = load_encoder(cfg.embed_model, cfg.embed_device, cfg.embed_batch_size)
     dense = DenseRetriever(texts, encoder, query_prefix=cfg.embed_query_prefix,
                            cache_dir=cfg.index_dir, cache_key=cfg.embed_model)
     return HybridRetriever(chunks, bm25, dense, cfg.candidates, cfg.rrf_k)
