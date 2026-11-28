@@ -7,9 +7,9 @@ Metrics (each reported separately, as the assignment asks):
   Citation validity     generated claims citing only provided sources / all generated claims
   Faithfulness (raw)    generated claims the judge finds supported by their cited text
                         / all generated claims  -- quality of the generator on its own
-  Faithfulness (final)  same, for the claims actually shown to the user (after guardrails)
+  Faithfulness (filtered)  same, for the claims actually shown to the user (after guardrails)
 
-With `verify_claims` on, "final" is 1.0 by construction (the same judge filtered
+With `verify_claims` on, "filtered" is 1.0 by construction (the same judge filtered
 the claims), so "raw" is the informative number for the generator, and the
 judge itself is checked separately against human labels (`validate-judge`).
 """
@@ -104,7 +104,7 @@ def run_answer_eval(cfg: Config, out_dir: Path) -> str:
         ["False abstention rate (answerable)", ratio(sum(a.abstained for a in ans_q), len(ans_q))],
         ["Citation validity (generated claims)", ratio(sum(c.citations_valid for c in raw), len(raw))],
         ["Faithfulness, raw (generated claims)", ratio(sum(bool(c.supported) for c in raw), len(raw))],
-        ["Faithfulness, final (shown claims)", ratio(sum(bool(c.supported) for c in shown), len(shown))],
+        ["Faithfulness, filtered (shown claims)", ratio(sum(bool(c.supported) for c in shown), len(shown))],
     ]
     report = (f"Answer evaluation (generator {pipeline.llm.settings.model}, "
               f"judge {pipeline.judge.settings.model}, top_k {cfg.top_k}, "
