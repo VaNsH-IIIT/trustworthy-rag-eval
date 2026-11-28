@@ -8,10 +8,9 @@ venv/
 # Secrets (API keys live here, never in code)
 .env
 
-# Generated artifacts: rebuilt by the CLI
+# Generated artifacts: rebuilt by the CLI (outputs/ is committed so the
+# reported numbers can be inspected without re-running anything)
 data/index/
-outputs/*
-!outputs/.gitkeep
 
 # Assignment brief (not ours to redistribute)
 Intern_Candidate_Assignment.pdf

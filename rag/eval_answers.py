@@ -48,6 +48,16 @@ def judge_raw_claims(answer: Answer, judge: LLMClient) -> None:
                 c.supported, c.judge_reason = False, "invalid citation"
 
 
+def run_tag(cfg: Config) -> str:
+    return "verify" if cfg.verify_claims else "noverify"
+
+
+def answers_path(cfg: Config) -> Path:
+    """One trace file per setting, so runs with and without the claim check can
+    be compared side by side (e.g. outputs/answers_verify.jsonl)."""
+    return cfg.outputs_dir / f"answers_{run_tag(cfg)}.jsonl"
+
+
 def ratio(num: int, den: int) -> str:
     return f"{num}/{den} = {num / den:.3f}" if den else "n/a"
 
@@ -103,10 +113,10 @@ def run_answer_eval(cfg: Config, out_dir: Path) -> str:
               + "\n\nAbstention reasons: " + ", ".join(f"{r}: {n}" for r, n in reasons.items()))
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    with (out_dir / "answers.jsonl").open("w", encoding="utf-8") as f:
+    with answers_path(cfg).open("w", encoding="utf-8") as f:
         for t in traces:
             f.write(json.dumps(t, ensure_ascii=False) + "\n")
-    (out_dir / "answer_metrics.md").write_text(report + "\n", encoding="utf-8")
+    (out_dir / f"answer_metrics_{run_tag(cfg)}.md").write_text(report + "\n", encoding="utf-8")
     return report
 
 

@@ -11,6 +11,9 @@ Commands
   eval-answers    abstention, citation validity and faithfulness on the eval set
   validate-judge  compare the LLM judge with hand-labelled claims
   calibrate-gate  how the retrieval-score gate trades off abstention vs coverage
+  cosine-demo     cosine similarity: hand example and failure cases
+  robustness      prompt-injection test: baseline vs tagged prompt vs + claim check
+  failure-analysis  worst answers, labelled retrieval vs generation failure
 
 Flags such as --chunk-words override the defaults in rag/config.py for one run,
 e.g. `python -m rag search "what is RTK?" --mode bm25 --k 3`.
@@ -117,10 +120,10 @@ def cmd_ask(cfg: Config, args: argparse.Namespace) -> None:
 
 
 def cmd_eval_answers(cfg: Config, args: argparse.Namespace) -> None:
-    from rag.eval_answers import run_answer_eval
+    from rag.eval_answers import answers_path, run_answer_eval
 
     print(run_answer_eval(cfg, cfg.outputs_dir))
-    print(f"\nPer-question traces: {cfg.outputs_dir / 'answers.jsonl'}")
+    print(f"\nPer-question traces: {answers_path(cfg)}")
 
 
 def cmd_validate_judge(cfg: Config, args: argparse.Namespace) -> None:
@@ -142,6 +145,29 @@ def cmd_calibrate_gate(cfg: Config, args: argparse.Namespace) -> None:
 
     print(calibrate_gate(cfg))
     print(f"\nCurrent setting: min_dense_score = {cfg.min_dense_score}")
+
+
+def cmd_cosine_demo(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.cosine_demo import run_cosine_demo
+
+    print(run_cosine_demo(cfg))
+
+
+def cmd_robustness(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.robustness import run_robustness
+
+    print(run_robustness(cfg, cfg.outputs_dir))
+    print(f"\nPer-question outputs: {cfg.outputs_dir / 'robustness.jsonl'}")
+
+
+def cmd_failure_analysis(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.eval_answers import answers_path
+    from rag.failure_analysis import run_failure_analysis
+
+    path = answers_path(cfg)
+    if not path.exists():
+        raise RuntimeError(f"{path} not found; run `python -m rag eval-answers` first.")
+    print(run_failure_analysis(cfg, path, cfg.outputs_dir))
 
 
 def main() -> None:
@@ -190,6 +216,15 @@ def main() -> None:
 
     p = sub.add_parser("calibrate-gate", parents=[shared], help="retrieval-gate threshold table")
     p.set_defaults(func=cmd_calibrate_gate)
+
+    p = sub.add_parser("cosine-demo", parents=[shared], help="cosine formula, worked example, failure cases")
+    p.set_defaults(func=cmd_cosine_demo)
+
+    p = sub.add_parser("robustness", parents=[shared], help="prompt-injection test (3 conditions)")
+    p.set_defaults(func=cmd_robustness)
+
+    p = sub.add_parser("failure-analysis", parents=[shared], help="worst cases: retrieval vs generation")
+    p.set_defaults(func=cmd_failure_analysis)
 
     args = parser.parse_args()
     cfg = Config()

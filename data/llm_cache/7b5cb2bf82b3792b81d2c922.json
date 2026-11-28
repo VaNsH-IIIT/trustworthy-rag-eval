@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nThe accuracy of coordinate measurement machines is typically given as an uncertainty factor as a function over distance. For a CMM using a touch probe, this relates to the repeatability of the probe and the accuracy of the linear scales. Typical probe repeatability can result in measurements within one micron or 0.00005 inch (half a ten thousandth) over the entire measurement volume. For 3, 3+2, and 5 axis machines, probes are routinely calibrated using traceable standards and the machine movement is verified using gauges to ensure accuracy.\n\nClaim:\nTypical probe repeatability can result in measurements within one micron or 0.00005 inch over the entire measurement volume."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The claim directly matches a statement in the source text.\"}"
+}

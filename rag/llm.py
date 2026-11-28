@@ -65,28 +65,37 @@ class LLMClient:
         self.cache_hits = 0  # counters for the evaluation summary
         self.api_calls = 0
 
+    def chat_text(self, system: str, user: str) -> str:
+        """Plain-text reply (used only by the undefended baseline in the
+        prompt-injection test; the real pipeline always uses chat_json)."""
+        return self._cached_completion(self._request(system, user, json_mode=False))
+
     def chat_json(self, system: str, user: str) -> dict | None:
         """Send one system+user exchange and return the reply parsed as JSON.
 
         Returns None if the reply is not a JSON object; callers treat that as
         a failure and fail closed (abstain / mark unsupported).
         """
-        request = {
-            "model": self.settings.model,
-            "messages": [{"role": "system", "content": system},
-                         {"role": "user", "content": user}],
-            "response_format": {"type": "json_object"},
-        }
-        if self.temperature is not None:
-            request["temperature"] = self.temperature
-        if self.reasoning_effort is not None:
-            request["reasoning_effort"] = self.reasoning_effort
-        text = self._cached_completion(request)
+        text = self._cached_completion(self._request(system, user, json_mode=True))
         try:
             data = json.loads(text)
         except json.JSONDecodeError:
             return None
         return data if isinstance(data, dict) else None
+
+    def _request(self, system: str, user: str, json_mode: bool) -> dict:
+        request = {
+            "model": self.settings.model,
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}],
+        }
+        if json_mode:
+            request["response_format"] = {"type": "json_object"}
+        if self.temperature is not None:
+            request["temperature"] = self.temperature
+        if self.reasoning_effort is not None:
+            request["reasoning_effort"] = self.reasoning_effort
+        return request
 
     def _cached_completion(self, request: dict) -> str:
         key = hashlib.sha256(json.dumps(request, sort_keys=True).encode("utf-8")).hexdigest()
