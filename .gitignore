@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets (API keys live here, never in code)
+.env
+
+# Generated artifacts: rebuilt by the CLI
+data/index/
+outputs/*
+!outputs/.gitkeep
+
+# Assignment brief (not ours to redistribute)
+Intern_Candidate_Assignment.pdf
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

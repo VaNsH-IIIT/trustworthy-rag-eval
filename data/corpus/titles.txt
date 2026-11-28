@@ -1,0 +1,63 @@
+# Wikipedia articles in the corpus, one title per line.
+# Theme: measurement, reality capture, geospatial and industrial software.
+# Edit this list, then run `python -m rag fetch --refresh` to re-pin.
+
+# Metrology and inspection
+Metrology
+Coordinate-measuring machine
+Laser tracker
+Geometric dimensioning and tolerancing
+Engineering tolerance
+Measurement uncertainty
+Calibration
+Interferometry
+3D scanning
+Structured-light 3D scanner
+Industrial computed tomography
+Nondestructive testing
+Machine vision
+
+# Reality capture and positioning
+Lidar
+Photogrammetry
+Point cloud
+Simultaneous localization and mapping
+Total station
+Theodolite
+Surveying
+Satellite navigation
+Global Positioning System
+Real-time kinematic positioning
+Differential GPS
+Inertial measurement unit
+Inertial navigation system
+
+# Geospatial
+Geodesy
+Geographic information system
+World Geodetic System
+Map projection
+Universal Transverse Mercator coordinate system
+Remote sensing
+Orthophoto
+Digital elevation model
+
+# Design, manufacturing and operations
+Computer-aided design
+Computer-aided manufacturing
+Computer-aided engineering
+Numerical control
+G-code
+3D printing
+Finite element method
+Product lifecycle management
+Digital twin
+Statistical process control
+Fourth Industrial Revolution
+Building information modeling
+Enterprise asset management
+Predictive maintenance
+Automated mining
+
+# Company context
+Hexagon AB
