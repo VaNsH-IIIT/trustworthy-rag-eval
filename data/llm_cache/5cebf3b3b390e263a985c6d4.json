@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nThe geoid essentially is the figure of Earth abstracted from its topographical features. It is an idealized equilibrium surface of seawater, the mean sea level surface in the absence of currents and air pressure variations, and continued under the continental masses. Unlike a reference ellipsoid, the geoid is irregular and too complicated to serve as the computational surface for solving geometrical problems like point positioning. The geometrical separation between the geoid and a reference ellipsoid is called geoidal undulation, and it varies globally between ±110 m based on the GRS 80 ellipsoid.\nA reference ellipsoid, customarily chosen to be the same size (volume) as the geoid, is described by its semi-major axis (equatorial radius) a and flattening f. The quantity f = ⁠a − b/a⁠, where b is the semi-minor axis (polar radius), is purely geometrical. The mechanical ellipticity of Earth (dynamical flattening, symbol J2) can be determined to high precision by observation of satellite orbit perturbations. Its relationship with geometrical flattening is indirect and depends on the internal density distribution or, in simplest terms, the degree of central concentration\n\nClaim:\nThe geoid and the reference ellipsoid can differ by up to about ±110 m globally."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states the geoid‑ellipsoid separation varies globally between ±110 m, matching the claim.\"}"
+}

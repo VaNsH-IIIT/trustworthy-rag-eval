@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nThe World Geodetic System (WGS) is a standard used in cartography, geodesy, and satellite navigation, including GPS. The current version, WGS 84, defines an Earth-centered, Earth-fixed coordinate system and a geodetic datum, and also describes the associated Earth Gravitational Model (EGM) and World Magnetic Model (WMM). The standard is published and maintained by the United States National Geospatial-Intelligence Agency.\n\nClaim:\nThe current World Geodetic System defines an Earth‑centered, Earth‑fixed coordinate system and a geodetic datum, and also describes the associated Earth Gravitational Model (EGM) and World Magnetic Model (WMM)."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The claim exactly restates information given in the source about WGS 84 defining an Earth‑centered, Earth‑fixed coordinate system, a geodetic datum, and describing EGM and WMM.\"}"
+}

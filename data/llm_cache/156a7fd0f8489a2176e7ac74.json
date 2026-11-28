@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nPredictive maintenance differs from preventive maintenance because it does take into account the current condition of equipment (with measurements), instead of average or expected life statistics, to predict when maintenance will be required.\n\nClaim:\nPredictive maintenance relies on the measured current condition of equipment instead of average life statistics."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The claim accurately reflects the source statement that predictive maintenance relies on measured current condition rather than average life statistics.\"}"
+}

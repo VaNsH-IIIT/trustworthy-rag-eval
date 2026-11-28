@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nThe first implementation of a numerical control programming language was developed at the MIT Servomechanisms Laboratory in the 1950s. In the decades that followed, many implementations were developed by numerous organizations, both commercial and noncommercial. Elements of G-code had often been used in these implementations. The first standardized version of G-code used in the United States, RS-274, was published in 1963 by the Electronic Industries Alliance (EIA; then known as Electronic Industries Association). In 1974, EIA approved RS-274-C, which merged RS-273 (variable block for positioning and straight cut) and RS-274-B (variable block for contouring and contouring/positioning). A final revision of RS-274 was approved in 1979, as RS-274-D. In other countries, the standard ISO 6983 (finalized in 1982) is often used, but many European countries use other standards. For example, DIN 66025 is used in Germany, and PN-73M-55256 and PN-93/M-55251 were formerly used in Poland.\nFrom the 1970s to 1990s, many CNC machine tool builders attempted to overcome compatibility difficulties by standardizing on machine tool controllers built by Fanuc. Siemens was another market dominator in CNC controls, especially in Europe. In\n\nClaim:\nThe first standardized version of G-code in the United States, RS-274, was published in 1963 by the Electronic Industries Alliance (EIA)."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that the first standardized version of G-code in the United States, RS-274, was published in 1963 by the Electronic Industries Alliance (EIA).\"}"
+}

@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nat different speeds in different countries. Developed by buildingSMART, Industry Foundation Classes (IFCs) data structures for representing information – became an international standard, ISO 16739, in 2013, and BIM process standards developed in the United Kingdom from 2007 onwards formed the basis of an international standard, ISO 19650, launched in December 2018.\n\ndata exchange file format for structural steel project information (CIMsteel: Computer Integrated Manufacturing of Constructional Steelwork). CIS/2 enables seamless and integrated information exchange during the design and construction of steel framed structures. It was developed by the University of Leeds and the UK's Steel Construction Institute in the late 1990s, with inputs from Georgia Tech, and was approved by the American Institute of Steel Construction as its data exchange format for structural steel in 2000.\nBIM is often associated with Industry Foundation Classes (IFCs) and aecXML – data structures for representing information – developed by buildingSMART. IFC is recognised by the ISO and has been an international standard, ISO 16739, since 2013. OpenBIM is an initiative by buildingSMART that promotes open standards and interoperability. Based on the IFC standard, it allows vendor-neutral BIM data exchange. OpenBIM standards also include BIM Collaboration Format (BCF) for issue tracking and Information Delivery Specification (IDS) for defining model requirements.\nConstruction Operations Building information exchange (COBie) is also associated with BIM. COBie was devised by Bill East of the United States Army Corps of Engineers\n\nClaim:\nIndustry Foundation Classes were standardised under ISO 16739."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that Industry Foundation Classes (IFCs) have been an international standard ISO 16739.\"}"
+}

@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nPredictive maintenance techniques are designed to help determine the condition of in-service equipment in order to estimate when maintenance should be performed. This approach claims more cost savings over routine or time-based preventive maintenance, because tasks are performed only when warranted. Thus, it is regarded as condition-based maintenance carried out as suggested by estimations of the degradation state of an item.\nThe main appeal of predictive maintenance is to allow convenient scheduling of corrective maintenance, and to prevent unexpected equipment failures. By taking into account measurements of the state of the equipment, maintenance work can be better planned (spare parts, people, etc.) and what would have been \"unplanned stops\" are transformed to shorter and fewer \"planned stops\", thus increasing plant availability. Other potential advantages include increased equipment lifetime, increased plant safety, fewer accidents with negative impact on environment, and optimized spare parts handling.\nPredictive maintenance differs from preventive maintenance because it does take into account the current condition of equipment (with measurements), instead of average or expected life statistics, to predict when maintenance will be required. Machine Learning approaches are\n\nspare parts handling.\nPredictive maintenance differs from preventive maintenance because it does take into account the current condition of equipment (with measurements), instead of average or expected life statistics, to predict when maintenance will be required. Machine Learning approaches are adopted for the forecasting of its future states.\nSome of the main components that are necessary for implementing predictive maintenance are data collection and preprocessing, early fault detection, fault detection, time to failure prediction, and maintenance scheduling and resource optimization. Predictive maintenance has been considered to be one of the driving forces for improving productivity and one of the ways to achieve \"just-in-time\" in manufacturing.\n\nClaim:\nPredictive maintenance uses current condition measurements to estimate when maintenance should be performed, whereas preventive maintenance relies on average or expected life statistics."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states predictive maintenance uses current condition measurements to estimate maintenance timing, while preventive maintenance relies on average or expected life statistics.\"}"
+}

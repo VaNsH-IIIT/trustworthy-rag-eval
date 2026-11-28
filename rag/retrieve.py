@@ -24,6 +24,7 @@ class Hit:
     score: float             # RRF score in hybrid mode, raw retriever score otherwise
     bm25_rank: int | None    # 1-based rank in the BM25 list (None = beyond `candidates`)
     dense_rank: int | None   # same for the dense list; useful when debugging misses
+    dense_score: float       # raw cosine similarity; an absolute relevance signal for the abstention gate
 
 
 def top_indices(scores: np.ndarray, n: int) -> list[int]:
@@ -58,7 +59,7 @@ class HybridRetriever:
         else:
             ranked = reciprocal_rank_fusion([bm25_top, dense_top], k=self.rrf_k)
 
-        return [Hit(self.chunks[i], score, bm25_rank.get(i), dense_rank.get(i))
+        return [Hit(self.chunks[i], score, bm25_rank.get(i), dense_rank.get(i), float(dense_scores[i]))
                 for i, score in ranked[:k]]
 
 

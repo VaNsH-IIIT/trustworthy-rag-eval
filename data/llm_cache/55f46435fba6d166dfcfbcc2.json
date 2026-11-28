@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nRemote sensing methods are generally classed as passive or active. Passive sensors record natural energy that an object or scene emits or reflects; sunlight reflected by the surface is the source they most often measure. Common passive instruments include photography, both film and digital, as well as radiometers and spectrometers. These often operate in the visible, infrared, thermal infrared and microwave bands. Active sensors supply their own energy: they direct radiation at a target, and then detect and measure what is reflected or scattered back from the target. Radar and lidar are active systems that time the interval between sending a pulse and receiving its return, which can give the distance to the target. Repeated or Doppler measurements can establish a target's speed and direction.\n\nRemote sensing allows data to be gathered from areas that are dangerous or difficult to reach. In polar regions for example, large distances and low temperatures hamper ground studies of glaciers, ice shelves and ice sheets, so researchers rely on airborne and satellite measurements. Brazil's National Institute for Space Research has measured deforestation in the\n\nClaim:\nPassive remote sensing relies on natural energy, typically sunlight, that is reflected or emitted by the target and detected by the sensor."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that passive sensors record natural energy emitted or reflected, typically sunlight, which matches the claim.\"}"
+}

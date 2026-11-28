@@ -29,7 +29,12 @@ def load_encoder(model_name: str, device: str = "cpu", batch_size: int = 32) -> 
     """Wrap a sentence-transformers model as a plain `Encoder` function."""
     from sentence_transformers import SentenceTransformer  # heavy import, only when needed
 
-    model = SentenceTransformer(model_name, device=device)
+    try:
+        # Use the local copy if it is already downloaded: skips the Hugging Face
+        # Hub update check (network round-trips plus an auth warning) on every run.
+        model = SentenceTransformer(model_name, device=device, local_files_only=True)
+    except (OSError, ValueError):  # first run: not cached yet, so download it
+        model = SentenceTransformer(model_name, device=device)
 
     def encode(texts: list[str]) -> np.ndarray:
         return model.encode(texts, batch_size=batch_size, convert_to_numpy=True,

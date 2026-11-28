@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nThe safety of coordinate measurement machines is covered in the technical rule VDMA 8721.\nTo verify the performance of a coordinate measurement machine, the ISO 10360 series is available. This series of standards defines the characteristics of the probing system and the length measurement error:\n\nPForm: probing deviation when measuring the form of a sphere\nPSize: probing deviation when measuring the size of a sphere\nEUni: deviation of measuring length on spheres from one direction\nEBi: deviation of measuring length on spheres from left and right\nThe ISO 10360 series consists of the following parts:\n\nISO 10360-1 Geometrical product specifications (GPS) -- Acceptance and reverification tests for coordinate measuring machines (CMM) -- Part 1: Vocabulary\nISO 10360-2 Geometrical product specifications (GPS) -- Acceptance and reverification tests for coordinate measuring machines (CMM) -- Part 2: CMMs used for measuring linear dimensions\nISO 10360-7 Geometrical product specifications (GPS) -- Acceptance and reverification tests for coordinate measuring machines (CMM) -- Part 7: CMMs equipped with imaging probing systems\nISO 10360-8 Geometrical product specifications (GPS) -- Acceptance and reverification tests for coordinate measuring systems\n\nClaim:\nThe ISO 10360 series is used to verify the performance of a coordinate measuring machine."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states the ISO 10360 series is used to verify CMM performance.\"}"
+}

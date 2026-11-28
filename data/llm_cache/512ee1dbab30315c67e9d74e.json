@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nHeadquartered in Stockholm, Sweden, the predecessor company of Hexagon AB was founded on August 29, 1970\n. The company was described as a \"sprawling conglomerate\" investing in diverse industries, for example seafood imports, vehicle hydraulics, and day-care centers. Financier Melker Schörling bought a controlling stake in the company in 1998, and aimed to focus the company's investments.\nIn 2000, Ola Rollén, former CEO of Kanthal, was appointed by Schörling to be CEO of Hexagon AB. The company began acquiring companies focused on precision measurement technology and software, and divesting in other areas. In late 2001, Hexagon AB agreed to buy Brown & Sharpe, a US company focused on metrological tools, for around US$180 million. Hexagon AB also acquired Leica Geosystems after counter-bidding against Danaher for the company in 2005. Hexagon AB acquired the Israel-based 3D optics company CogniTens Ltd in 2007. The software company Intergraph was acquired by Hexagon AB in July 2010 for US$2.1 billion.\n\nClaim:\nHexagon paid US$2.1 billion for Intergraph."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states Hexagon AB acquired Intergraph for US$2.1 billion, matching the claim.\"}"
+}

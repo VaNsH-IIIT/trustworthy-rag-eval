@@ -51,6 +51,28 @@ class Config:
     # Chunks returned to the caller.
     top_k: int = 5
 
+    # --- Generation and guardrails -------------------------------------------
+    # Endpoint, API key and model names come from `.env` (see .env.example).
+    llm_cache_dir: Path = field(default=ROOT / "data" / "llm_cache")
+    # 0 = as deterministic as the provider allows. None omits the parameter
+    # (needed for some reasoning models that reject it).
+    llm_temperature: float | None = 0.0
+    # The default gpt-oss models think before answering. "low" is plenty for
+    # reading five passages, and keeps token use (and free-tier quota) down.
+    # Set to None for models without this parameter.
+    llm_reasoning_effort: str | None = "low"
+    # Retries on HTTP 429 / 5xx, each honouring the server's retry-after.
+    llm_max_retries: int = 8
+    # Retrieval gate: abstain before calling the LLM if the best chunk's cosine
+    # similarity is below this. Deliberately conservative: it only catches
+    # clearly off-topic questions; on-topic unanswerable questions score like
+    # answerable ones (see `python -m rag calibrate-gate`), so the LLM's own
+    # "answerable" flag and the claim check do the main work.
+    min_dense_score: float = 0.60
+    # Check every claim against its cited text with the judge model and drop
+    # unsupported claims. Costs one judge call per claim.
+    verify_claims: bool = True
+
     # --- Evaluation ---------------------------------------------------------
     eval_dir: Path = field(default=ROOT / "data" / "eval")
     outputs_dir: Path = field(default=ROOT / "outputs")
@@ -64,6 +86,10 @@ class Config:
     @property
     def evalset_path(self) -> Path:
         return self.eval_dir / "questions.jsonl"
+
+    @property
+    def judge_labels_path(self) -> Path:
+        return self.eval_dir / "judge_labels.jsonl"
 
     @property
     def titles_path(self) -> Path:

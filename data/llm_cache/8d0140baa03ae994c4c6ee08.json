@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nCarl Zeiss (historical)\nGeoMax, part of Hexagon AB\nHewlett-Packard (historical)\nHilti Corporation\nLeica Geosystems, part of Hexagon AB\nNikon, part of Trimble\nNorth Group LTD (historical)\nSokkia, part of Topcon\nSouth Group\nSpectra Geospatial, part of Trimble Navigation Ltd.\nStonex (company)\nTI Asahi Co. Ltd, sold under the Pentax brand\nTopcon\nTrimble Navigation Ltd.\nWild Heerbrugg AG (historical), part of Leica Geosystems\n\nClaim:\nLeica Geosystems, a well‑known laser tracker manufacturer, is part of Hexagon AB."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":false,\"reason\":\"The source confirms Leica Geosystems is part of Hexagon AB but does not state it is a laser tracker manufacturer.\"}"
+}

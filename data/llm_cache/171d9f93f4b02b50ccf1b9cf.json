@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nOla Rollén stepped down as Hexagon CEO at the end of 2022, becoming chairman of the board. Former COO Paolo Guglielmini became president and CEO. Hexagon purchased Hard-Line, a radio system company based in Ontario, in July 2023, and in November 2023, Hexagon led a US$230 million funding round in the industrial AI company Divergent Technologies. Hexagon's revenues in 2023 were US$5.5 billion. Assets were $18.1 billion, profits were $1.1 billion, and the company listed 24,000 employees in 50 countries.\nOn November 11, 2024, it was announced that Paolo Guglielmini was stepping down as CEO and that Norbert Hanke would be serving as interim CEO. Hexagon also announced its exploration of a possible split of the company into Hexagon AB and a new corporation, which would focus on Enterprise Industrial Software. On the 20th of January the following year Hexagon announced that Anders Svensson would take over the position of President and CEO. He officially took office on July 20.\nIn September 2025, Cadence Design Systems announced it would acquire the design and engineering business of Hexagon for €2.7 billion\n\nClaim:\nAnders Svensson was announced in January 2025 as Hexagon's new President and CEO."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that on 20 January the following year (2025) Hexagon announced Anders Svensson would take over as President and CEO.\"}"
+}

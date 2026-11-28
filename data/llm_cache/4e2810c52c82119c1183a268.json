@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\naround Product life-cycle management (marketing), when he presented a slide depicting this process titled \"Conceptual Ideal for PLM\". At the time, the model was often referred to as the \"Mirrored Spaces Model\", but its name was later changed by Grieves to \"Information Mirroring Model\" to emphasize the functionality of the link between real and digital spaces. It wasn't until 2010 that the name \"Digital Twin\" was officially coined by John Vickers of NASA in a draft of their technological roadmap for that year.\nDuring the late 1990s, the emergence of digital cities provided early practical demonstrations of this concept at an urban scale. Projects such as \"Helsinki Arena 2000\" (initiated in 1996) built interactive 3D virtual models of the physical city. Shortly after, Digital City Kyoto (launched in 1998) advanced the paradigm by explicitly connecting physical urban environments with virtual spaces; it integrated real-time physical sensor data—such as live camera feeds from transit stations—into its 3D environment, foreshadowing the data-driven synchronization of modern digital twins.\nThe digital twin concept consists of three distinct parts: the physical object or process and\n\nClaim:\nThe formal digital twin concept was first presented in the context of Product Life‑Cycle Management (PLM)."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states the concept was first presented around Product Life‑Cycle Management (PLM) before later naming.\"}"
+}

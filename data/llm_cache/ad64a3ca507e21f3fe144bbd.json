@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nEvery feature on every manufactured part is subject to variation; therefore, the limits of allowable variation must be specified. Tolerances can be expressed directly on a dimension by limits, plus/minus tolerances, or geometric tolerances, or indirectly in tolerance blocks, notes, or tables.\nGeometric tolerances are described by feature control frames, which are rectangular boxes on a drawing that indicate the type of geometric control, tolerance value, modifier(s) and/or datum(s) relevant to the feature. The type of tolerances used with symbols in feature control frames can be:\n\nequal bilateral\nunequal bilateral\nunilateral\nno particular distribution (a \"floating\" zone)\nTolerances for the profile symbols are equal bilateral unless otherwise specified, and for the position symbol tolerances are always equal bilateral. For example, the position of a hole has a tolerance of .020 inches. This means the hole can move ±.010 inches, which is an equal bilateral tolerance. It does not mean the hole can move +.015/−.005 inches, which is an unequal bilateral tolerance. Unequal bilateral and unilateral tolerances for profile are specified by adding further information to clearly show this is what\n\nClaim:\nA feature control frame is a rectangular box on an engineering drawing that indicates the type of geometric control, tolerance value, modifier(s) and/or datum(s) relevant to the feature."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source explicitly states that a feature control frame is a rectangular box on a drawing indicating type of geometric control, tolerance value, modifier(s) and/or datum(s).\"}"
+}

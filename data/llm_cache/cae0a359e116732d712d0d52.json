@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nA very wide variety of IMUs exists, depending on application types, with performance ranging:\n\nFrom 0.1°/s to 0.001°/h for gyroscope\nFrom 100 mg to 10 μg for accelerometers.\nTo get a rough idea, this means that, for a single, uncorrected accelerometer, the cheapest (at 100 mg) loses its ability to give 50-meter accuracy after around 10 seconds, while the best accelerometer (at 10 μg) loses its 50-meter accuracy after around 17 minutes.\nThe accuracy of the inertial sensors inside a modern inertial measurement unit (IMU) has a more complex impact on the performance of an inertial navigation system (INS).\nGyroscope and accelerometer sensor behavior is often represented by a model based on the following errors, assuming they have the proper measurement range and bandwidth:\n\nOffset error: this error can be split between stability performance (drift while the sensor remains in invariant conditions) and repeatability (error between two measurements in similar conditions separated by varied conditions in between)\nScale factor error: errors on first order sensitivity due to non repeatabilities and nonlinearities\nMisalignment error: due to imperfect mechanical mounting\nCross axis\n\nClaim:\nWhen an inertial navigation system integrates gyroscope measurements, an offset error (drift) accumulates over time."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that offset error includes drift, which accumulates over time when integrating gyroscope measurements.\"}"
+}

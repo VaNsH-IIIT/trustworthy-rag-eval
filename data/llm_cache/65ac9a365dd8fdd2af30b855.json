@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nThe Global Positioning System (GPS) is a satellite-based hyperbolic navigation system owned by the United States Space Force and operated by Mission Delta 31. It is one of the global navigation satellite systems (GNSS) that provide geolocation and time information to a GPS receiver anywhere on or near the Earth where signal quality permits. It does not require the user to transmit any data, and operates independently of any telephone or Internet reception, though these technologies can enhance the usefulness of the GPS positioning information. It provides critical positioning capabilities to military, civil, and commercial users around the world. Although the United States government created, controls, and maintains GPS, it is freely accessible to anyone with a GPS receiver.\nThe GPS project was started by the U.S. Department of Defense in 1973. The prototype spacecraft was launched in 1978 and the ultimate constellation of 24 satellites became operational in 1993. After Korean Air Lines Flight 007 was shot down when it mistakenly entered Soviet airspace, President Ronald Reagan made the GPS system available for civilian use as of 1988. Initially\n\nfrom Onizuka AFS, California to the 2nd Satellite Control Squadron (2SCS) located at Schriever Space Force Base in Colorado Springs, Colorado.\nOn February 14, 1989, the first modern Block-II satellite was launched.\nThe Gulf War from 1990 to 1991 was the first conflict in which the military widely used GPS.\nIn 1991, DARPA's project to create a miniature GPS receiver successfully ended, replacing the previous 16 kg (35 lb) military receivers with a 1.25 kg (2.8 lb) all-digital handheld GPS receiver.\nIn 1991, TomTom, a Dutch sat-nav manufacturer, was founded.\nIn 1992, the 2nd Space Wing, which originally managed the system, was inactivated and replaced by the 50th Space Wing.\nBy December 1993, GPS achieved initial operational capability (IOC), with a full constellation (24 satellites) available and providing the Standard Positioning Service (SPS).\nFull Operational Capability (FOC) was declared by Air Force Space Command (AFSPC) in April 1995, signifying full availability of the military's secure Precise Positioning Service (PPS).\nIn 1996, recognizing the importance of GPS to civilian users as well as military users, U.S. president Bill Clinton issued a\n\nClaim:\nThe full 24‑satellite GPS constellation became operational in December 1993."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that by December 1993 GPS achieved IOC with a full 24‑satellite constellation available.\"}"
+}

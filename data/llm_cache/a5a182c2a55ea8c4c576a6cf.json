@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nRTK systems use a single base-station receiver and a number of mobile units. The base station re-broadcasts the phase of the carrier that it observes, and the mobile units compare their own phase measurements with the one received from the base station. There are several ways to transmit a correction signal from base station to mobile station. The most popular way to achieve real-time, low-cost signal transmission is to use a radio modem, typically in the UHF Band. In most countries, certain frequencies are allocated specifically for RTK purposes. Most land-survey equipment has a built-in UHF-band radio modem as a standard option. RTK provides accuracy enhancements up to about 20 km from the base station.\nThis allows the units to calculate their relative position to within millimeters, although their absolute position is accurate only to the same accuracy as the computed position of the base station. For RTK with a single base station, accuracy of 8 mm + 1 ppm (parts per million / 1mm per km) horizontal and 15 mm + 1 ppm vertical relative to the base station\n\nboth SA degradation and atmospheric effects (that military receivers also corrected). The military also developed methods to perform local GPS jamming, eliminating the need to globally degrade the system. The US then enacted a law ordering that Selective Availability be disabled on May 1, 2000; and, in 2007, the US government announced that the next generation of GPS satellites would not include the feature.\nAdvances in technology and new requirements led to efforts to modernize GPS and implement GPS Block III satellites and Next Generation Operational Control System (OCX). which was enacted in 2000. OCX was canceled in April of 2026. When Selective Availability was discontinued, GPS was accurate to about 5 meters (16 ft). GPS receivers that use the L5 band have accuracy of 30 centimeters (12 in), while those for high-end applications such as engineering and land surveying are accurate to within 2 cm (3⁄4 in) and can even provide sub-millimeter accuracy with long-term measurements. Consumer devices such as smartphones can be accurate to 4.9 m (16 ft) or better when used with assistive services like Wi-Fi positioning.\n\nClaim:\nRTK can achieve horizontal accuracy of about 8 mm and vertical accuracy of about 15 mm relative to the base station, which is far more precise than the typical plain GPS accuracy of several meters after Selective Availability was discontinued."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states RTK accuracy of 8 mm + 1 ppm horizontal and 15 mm + 1 ppm vertical relative to the base station and that GPS accuracy after SA ended was about 5 m, matching the claim.\"}"
+}

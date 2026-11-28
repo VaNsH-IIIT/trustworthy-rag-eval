@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nPrior to the theodolite, instruments such as the groma, geometric square and the dioptra, and various other graduated circles (see circumferentor) and semicircles (see graphometer) were used to obtain either vertical or horizontal angle measurements. Over time their functions were combined into a single instrument that could measure both angles simultaneously.\nThe first occurrence of the word theodolite is found in the surveying textbook A geometric practice named Pantometria (1571) by Leonard Digges. The origin of the word is unknown. The first part of the Neo-Latin theo-delitus might stem from the Greek θεᾶσθαι 'to behold or look attentively upon' The second part is often attributed to an unscholarly variation of the Greek word: δῆλος 'evident' or 'clear'. Other Neo-Latin or Greek derivations have been suggested as well as an English origin from alidade.\nThe early forerunners of the theodolite were sometimes azimuth instruments for measuring horizontal angles, while others had an altazimuth mount for measuring horizontal and vertical angles. Gregorius Reisch illustrated an altazimuth instrument in the appendix of his 1512 book Margarita Philosophica. Martin Waldseemüller, a topographer and cartographer\n\nClaim:\nThe word theodolite first appears in the surveying textbook *A geometric practice named Pantometria* (1571) by Leonard Digges."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source explicitly states that the first occurrence of the word theodolite is in the 1571 textbook *A geometric practice named Pantometria* by Leonard Digges.\"}"
+}

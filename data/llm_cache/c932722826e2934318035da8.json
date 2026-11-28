@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nThe first CMM was developed by the Ferranti Company of Scotland in the 1950s as the result of a direct need to measure precision components in their military products, although this machine only had 2 axes. The first 3-axis models began appearing in the 1960s (made by DEA of Italy and LK of the UK), and computer control debuted in the early 1970s, but the first working CMM was developed and put on sale by Browne & Sharpe in Melbourne, England. Leitz Germany subsequently produced a fixed machine structure with moving table.\nIn modern machines, the gantry-type superstructure has two legs and is often called a bridge. This moves freely along the granite table with one leg (often referred to as the inside leg) following a guide rail attached to one side of the granite table. The opposite leg (often outside leg) simply rests on the granite table following the vertical surface contour. Air bearings are the chosen method for ensuring friction-free travel. In these, compressed air is forced through a series of very small holes in a flat bearing\n\nClaim:\nThe first coordinate measuring machine was developed by the Ferranti Company of Scotland in the 1950s."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states the first CMM was developed by Ferranti in the 1950s.\"}"
+}

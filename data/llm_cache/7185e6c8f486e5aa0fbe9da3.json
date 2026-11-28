@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nA total station or total station theodolite, also known as a jigger, is an electronic/optical instrument used for surveying and building construction. It is an electronic transit theodolite integrated with electronic distance measurement (EDM) to measure both vertical and horizontal angles and the slope distance from the instrument to a particular point, and an on-board computer to collect data and perform triangulation and position resection and intersection calculations.\nRobotic or motorized total stations allow the operator to control the instrument from a distance via remote control. In theory, this eliminates the need for an assistant staff member, as the operator holds the retroreflector and controls the total station from the observed point. In practice, however, an assistant surveyor is often needed when the surveying is being conducted in busy areas such as on a public carriageway or construction site. This is to prevent people from disrupting the total station as they walk past, which would necessitate resetting the tripod and re-establishing a baseline. Additionally, an assistant surveyor discourages opportunistic theft, which is not uncommon due to the value of the\n\nClaim:\nA total station is built from an electronic transit theodolite integrated with electronic distance measurement (EDM)."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that a total station is an electronic transit theodolite integrated with EDM.\"}"
+}

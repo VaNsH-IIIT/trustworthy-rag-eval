@@ -7,6 +7,10 @@ Commands
   check-evalset   validate gold quotes in data/eval/questions.jsonl and list questions
   eval-retrieval  Recall@k and MRR for bm25 / dense / hybrid (writes outputs/)
   sweep-chunks    hybrid Recall@k and MRR for several chunk sizes (writes outputs/)
+  ask             answer one question with citations (or abstain)
+  eval-answers    abstention, citation validity and faithfulness on the eval set
+  validate-judge  compare the LLM judge with hand-labelled claims
+  calibrate-gate  how the retrieval-score gate trades off abstention vs coverage
 
 Flags such as --chunk-words override the defaults in rag/config.py for one run,
 e.g. `python -m rag search "what is RTK?" --mode bm25 --k 3`.
@@ -94,6 +98,52 @@ def cmd_sweep_chunks(cfg: Config, args: argparse.Namespace) -> None:
     print(run_chunk_sweep(cfg, cfg.outputs_dir))
 
 
+def cmd_ask(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.eval_answers import build_pipeline
+
+    ans = build_pipeline(cfg).answer(args.question)
+    print(f"\nQ: {args.question}\nA: {ans.text}")
+    if ans.abstained:
+        print(f"   (abstained: {ans.abstain_reason})")
+    for c in ans.raw_claims:
+        status = ("dropped: invalid citation" if not c.citations_valid
+                  else "kept" if c.supported or c.supported is None
+                  else f"dropped: {c.judge_reason}")
+        print(f"   - {c.text} {c.citations}  [{status}]")
+    print("\nSources:")
+    for sid, h in ans.sources.items():
+        print(f"   {sid} {h.chunk.chunk_id:<45} cos={h.dense_score:.3f}  "
+              f"[{h.chunk.title} > {h.chunk.section}]")
+
+
+def cmd_eval_answers(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.eval_answers import run_answer_eval
+
+    print(run_answer_eval(cfg, cfg.outputs_dir))
+    print(f"\nPer-question traces: {cfg.outputs_dir / 'answers.jsonl'}")
+
+
+def cmd_validate_judge(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.judge import load_judge_labels, validate_judge
+    from rag.llm import client_from_config
+
+    judge = client_from_config(cfg, "JUDGE")
+    r = validate_judge(judge, load_judge_labels(cfg.judge_labels_path))
+    print(f"Judge {judge.settings.model} vs human labels: {r['n']} claims, accuracy {r['accuracy']:.3f}")
+    print(f"  supported   & judge agrees (TP): {r['tp']}   judge says unsupported (FN): {r['fn']}")
+    print(f"  unsupported & judge agrees (TN): {r['tn']}   judge says supported   (FP): {r['fp']}")
+    for d in r["disagreements"]:
+        print(f"  DISAGREE {d['id']}: human={d['human']} judge={d['judge']} | {d['claim']}\n"
+              f"           judge reason: {d['judge_reason']}")
+
+
+def cmd_calibrate_gate(cfg: Config, args: argparse.Namespace) -> None:
+    from rag.eval_answers import calibrate_gate
+
+    print(calibrate_gate(cfg))
+    print(f"\nCurrent setting: min_dense_score = {cfg.min_dense_score}")
+
+
 def main() -> None:
     # Overrides for the knobs in rag/config.py, accepted by every command.
     shared = argparse.ArgumentParser(add_help=False)
@@ -101,6 +151,7 @@ def main() -> None:
     shared.add_argument("--overlap", type=int, help="chunk overlap in words")
     shared.add_argument("--k", type=int, help="number of chunks to return")
     shared.add_argument("--device", help="embedding device: cpu or cuda")
+    shared.add_argument("--no-verify", action="store_true", help="skip the per-claim judge check")
 
     parser = argparse.ArgumentParser(prog="python -m rag", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -127,6 +178,19 @@ def main() -> None:
     p = sub.add_parser("sweep-chunks", parents=[shared], help="hybrid Recall@k / MRR per chunk size")
     p.set_defaults(func=cmd_sweep_chunks)
 
+    p = sub.add_parser("ask", parents=[shared], help="answer one question with citations")
+    p.add_argument("question")
+    p.set_defaults(func=cmd_ask)
+
+    p = sub.add_parser("eval-answers", parents=[shared], help="faithfulness, citations, abstention")
+    p.set_defaults(func=cmd_eval_answers)
+
+    p = sub.add_parser("validate-judge", parents=[shared], help="judge vs hand-labelled claims")
+    p.set_defaults(func=cmd_validate_judge)
+
+    p = sub.add_parser("calibrate-gate", parents=[shared], help="retrieval-gate threshold table")
+    p.set_defaults(func=cmd_calibrate_gate)
+
     args = parser.parse_args()
     cfg = Config()
     if args.chunk_words is not None:
@@ -137,7 +201,12 @@ def main() -> None:
         cfg.top_k = args.k
     if args.device is not None:
         cfg.embed_device = args.device
-    args.func(cfg, args)
+    if args.no_verify:
+        cfg.verify_claims = False
+    try:
+        args.func(cfg, args)
+    except RuntimeError as e:  # e.g. missing API key: show the message, not a traceback
+        raise SystemExit(f"error: {e}")
 
 
 if __name__ == "__main__":

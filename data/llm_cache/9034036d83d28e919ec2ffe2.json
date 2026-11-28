@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nKnowledge about an input quantity Xi is inferred from repeated measured values (\"Type A evaluation of uncertainty\"), or scientific judgement or other information concerning the possible values of the quantity (\"Type B evaluation of uncertainty\").\nIn Type A evaluations of measurement uncertainty, the assumption is often made that the distribution best describing an input quantity X given repeated measured values of it (obtained independently) is a Gaussian distribution.\nX then has expectation equal to the average measured value and standard deviation equal to the standard deviation of the average.\nWhen the uncertainty is evaluated from a small number of measured values (regarded as instances of a quantity characterized by a Gaussian distribution), the corresponding distribution can be taken as a t-distribution.\nOther considerations apply when the measured values are not obtained independently.\nFor a Type B evaluation of uncertainty, often the only available information is that X lies in a specified interval [a,b].\nIn such a case, knowledge of the quantity can be characterized by a rectangular probability distribution with limits a and b.\nIf different information were available, a\n\nClaim:\nA Type A evaluation of measurement uncertainty is based on repeated measured values of the quantity, whereas a Type B evaluation relies on other information such as a specified interval or scientific judgment."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states Type A uses repeated measured values and Type B uses other information like a specified interval or scientific judgment.\"}"
+}

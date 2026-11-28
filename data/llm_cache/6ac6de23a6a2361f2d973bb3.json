@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nSatellite navigation (satnav) or satellite positioning is the use of satellites for navigation or geopositioning. A global navigation satellite system (GNSS) provides coverage for any user on Earth, including air, land, and sea. There are four operational GNSS systems: the United States Global Positioning System (GPS), Russia's Global Navigation Satellite System (GLONASS), China's BeiDou Navigation Satellite System (BDS) and the European Union's Galileo. Furthermore, there are two regional navigation satellite systems (RNSS) in the form of Japan's Quasi-Zenith Satellite System (QZSS), and India's Navigation with Indian Constellation (NavIC).\nA satellite-based augmentation system (SBAS) is a system that is designed to enhance the accuracy of the global GNSS systems. The SBAS systems include Japan's QZSS, India's GAGAN, and the European EGNOS, all of them based on GPS.\nSatellite navigation devices determine their location (longitude, latitude, and altitude/elevation) to high precision (within a few centimeters to meters) using time signals transmitted along a line of sight by radio from satellites. The system can be used for providing position, navigation or for tracking the position of something fitted with a receiver (satellite tracking).\n\nClaim:\nRussia's Global Navigation Satellite System (GLONASS) is an operational global navigation satellite system."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states that Russia's GLONASS is one of the four operational global navigation satellite systems.\"}"
+}

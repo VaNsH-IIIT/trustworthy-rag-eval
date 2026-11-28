@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nAn orthophoto, orthophotograph, orthoimage or orthoimagery is an aerial photograph or satellite imagery geometrically corrected (\"orthorectified\") such that the scale is uniform: the photo or image follows a given map projection. Unlike an uncorrected aerial photograph, an orthophoto can be used to measure true distances, because it is an accurate representation of the Earth's surface, having been adjusted for topographic relief, lens distortion, and camera tilt.\nOrthophotographs are commonly used in geographic information systems (GIS) as a \"map accurate\" background image. An orthorectified image differs from rubber sheeted rectifications as the latter may accurately locate a number of points on each image but stretch the area between so scale may not be uniform across the image. A digital elevation model (DEM) or topographic map is required to create an orthophoto, as distortions in the image due to the varying distance between the camera/sensor and different points on the ground need to be corrected. An orthoimage and a \"rubber sheeted\" image can both be said to have been georeferenced; however, the overall accuracy of the rectification varies. Software can display the\n\nClaim:\nAn orthophoto is geometrically corrected (orthorectified) so that its scale is uniform, allowing true distances to be measured."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source states orthophotos are geometrically corrected (orthorectified) to have uniform scale, enabling measurement of true distances.\"}"
+}

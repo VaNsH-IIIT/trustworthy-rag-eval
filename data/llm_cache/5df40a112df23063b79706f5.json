@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nWhile digital GIS dates to the mid-1960s, when Roger Tomlinson first coined the phrase \"geographic information system\", many of the geographic concepts and methods that GIS automates date back decades earlier.\n\nOne of the first known instances in which spatial analysis was used came from the field of epidemiology in the Rapport sur la marche et les effets du choléra dans Paris et le département de la Seine (1832). French cartographer and geographer Charles Picquet created a map outlining the forty-eight districts in Paris, using halftone color gradients, to provide a visual representation for the number of reported deaths due to cholera per every 1,000 inhabitants.\nIn 1854, John Snow, an epidemiologist and physician, was able to determine the source of a cholera outbreak in London through the use of spatial analysis. Snow achieved this through plotting the residence of each casualty on a map of the area, as well as the nearby water sources. Once these points were marked, he was able to identify the water source within the cluster that was responsible for the outbreak. This was one\n\nClaim:\nRoger Tomlinson first coined the phrase \"geographic information system\"."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source explicitly states that Roger Tomlinson first coined the phrase \\\"geographic information system\\\".\"}"
+}

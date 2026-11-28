@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nHexagon AB acquired Vero Software in 2014. In 2016, the top five shareholders in Hexagon included Schörling, Ramsbury Invest, SSB CI Omnibus, Swedbank Robur Fonder and JPM Chase. Schorling served as chairman, although he stepped down in October 2016 due to health issues. Hexagon purchased MSC Software for US$834 million in 2017, using the acquisition to boost its portfolio of products related to automated manufacturing. In 2018, Hexagon acquired both AGTEK and Spring Technologies SAS.\nIn 2016, Hexagon's CEO Ola Rollén was detained in Sweden over allegations of insider trading. The transaction did not involve Hexagon and he continued to serve as CEO of Hexagon. Rollén was acquitted in 2018, then again found not guilty by an Oslo appeals court in 2019. Hexagon acquired Infor EAM, a program developed by Infor, from Koch in 2021. Hexagon paid US$800 million in cash and shares worth $1.95 billion for the purchase, giving Koch a 5% stake in Hexagon.\n\nClaim:\nHexagon acquired Infor EAM from Koch in 2021."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":true,\"reason\":\"The source explicitly states Hexagon acquired Infor EAM from Koch in 2021.\"}"
+}

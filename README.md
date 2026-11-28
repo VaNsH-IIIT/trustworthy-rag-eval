@@ -3,7 +3,7 @@
 Question answering over a fixed document corpus that cites its sources and
 abstains when the corpus does not support an answer.
 
-> Status: Milestone 2 — hybrid retrieval plus a labelled evaluation set and retrieval metrics.
+> Status: Milestone 3 — cited answers with guardrails and an LLM judge validated against human labels.
 
 ## Corpus
 
@@ -53,6 +53,32 @@ answer. Gold evidence is an exact quote from the pinned article, located as a
 character span; a retrieved chunk counts as relevant if it contains at least
 half of that span. Labels therefore stay valid for any chunk size.
 
+## Answer questions (needs an LLM endpoint)
+
+1. Copy `.env.example` to `.env` and set `LLM_API_KEY`. The default is Groq's
+   free tier (key from https://console.groq.com/keys): `openai/gpt-oss-20b`
+   generates answers and `openai/gpt-oss-120b` judges claims. Any other
+   OpenAI-compatible endpoint works by changing `.env`.
+2. Run:
+
+```bash
+python -m rag ask "When was the first coordinate measuring machine built?"
+python -m rag validate-judge   # LLM judge vs 20 hand-labelled claims
+python -m rag eval-answers     # abstention, citation validity, faithfulness on the eval set
+python -m rag calibrate-gate   # retrieval-score gate trade-off (no LLM needed)
+python -m rag ask "..." --no-verify   # skip the per-claim judge check
+```
+
+Every LLM response is cached in `data/llm_cache/` under a hash of the exact
+request, so re-runs are free, deterministic and work without a key once
+cached. Changing a prompt or model invalidates only the affected entries.
+
+How an answer is produced (`rag/answer.py`): retrieve top-k chunks -> abstain
+if the best chunk is a poor semantic match -> generate JSON claims with source
+ids -> drop claims citing nothing or an unknown source -> drop claims the judge
+finds unsupported by the cited text -> abstain if nothing is left. All prompt
+text is in `rag/prompts.py`.
+
 ## Test
 
 ```bash
@@ -64,9 +90,10 @@ Unit tests run offline and do not download the embedding model.
 ## Configuration
 
 Every tunable value (chunk size/overlap, BM25 `k1`/`b`, embedding model, RRF
-`k`, candidate depth, `top_k`, evaluation cut-offs, sweep settings) lives in
-`rag/config.py`. Common ones can be
-overridden per run: `--chunk-words`, `--overlap`, `--k`, `--device`.
+`k`, candidate depth, `top_k`, evaluation cut-offs, sweep settings, gate
+threshold, claim verification) lives in `rag/config.py`. Endpoint, key and
+model names live in `.env`. Common knobs can be overridden per run:
+`--chunk-words`, `--overlap`, `--k`, `--device`, `--no-verify`.
 
 ## Layout
 
@@ -82,10 +109,16 @@ rag/
   evalset.py    load + validate eval questions, quote -> span, chunk relevance rule
   metrics.py    Recall@k, reciprocal rank
   eval_retrieval.py  mode ablation and chunk-size sweep
+  llm.py        OpenAI-compatible client with on-disk response cache
+  prompts.py    answer and judge prompts
+  answer.py     QA pipeline and guardrails (gate, citation check, claim check)
+  judge.py      LLM-as-judge for claim support + validation against human labels
+  eval_answers.py  abstention / citation / faithfulness metrics, gate calibration
   __main__.py   CLI
 tests/          unit tests
 data/corpus/    titles.txt + pinned articles.jsonl
-data/eval/      questions.jsonl (hand-labelled evaluation set)
+data/eval/      questions.jsonl (evaluation set), judge_labels.jsonl (judge check)
+data/llm_cache/ cached LLM responses (reproducible re-runs)
 data/index/     embedding cache (git-ignored)
 outputs/        run traces and metric tables (git-ignored)
 report/         report and walkthrough

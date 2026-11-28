@@ -1,0 +1,21 @@
+{
+ "request": {
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a claim is supported by a source text.\n\nA claim is supported only if everything it states is said in, or directly follows from, the source. A different number, date, name or quantity, or any extra detail the source does not give, makes the claim unsupported. Judge only against the source; do not use outside knowledge.\n\nReply with a JSON object only:\n{\"supported\": true, \"reason\": \"<one sentence>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Source:\nAs of July 2023, 18 GPS satellites broadcast L5 signals, which are considered pre-operational prior to the availability of all 24 satellites in 2027.\n\nClaim:\nAs of July 2023, all 24 GPS satellites broadcast L5 signals."
+   }
+  ],
+  "response_format": {
+   "type": "json_object"
+  },
+  "temperature": 0.0,
+  "reasoning_effort": "low"
+ },
+ "response": "{\"supported\":false,\"reason\":\"The source states only 18 GPS satellites broadcast L5 signals as of July 2023, not all 24.\"}"
+}
